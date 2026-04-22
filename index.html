@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Хавт хүч ХХК – Барилгын цахилгааны шийдэл</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+Mongolian&family=Rajdhani:wght@400;500;600;700&family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red: #D62B2B;
+      --red-dark: #a81f1f;
+      --black: #0a0a0a;
+      --dark: #111318;
+      --dark2: #1a1d24;
+      --dark3: #22262f;
+      --gray: #6b7280;
+      --light: #e8e9eb;
+      --white: #ffffff;
+      --accent: #ff4444;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ─────────────────────────────── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: var(--black);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      height: 68px;
+      border-bottom: 2px solid var(--red);
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 42px; height: 42px;
+      background: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      clip-path: polygon(0 0, 85% 0, 100% 15%, 100% 100%, 15% 100%, 0 85%);
+    }
+
+    .logo-icon svg { width: 24px; height: 24px; fill: white; }
+
+    .logo-text {
+      display: flex; flex-direction: column; line-height: 1.1;
+    }
+
+    .logo-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px; letter-spacing: 2px;
+      color: var(--white);
+    }
+
+    .logo-sub {
+      font-size: 9px; color: #888; letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      color: #aaa;
+      text-decoration: none;
+      padding: 8px 14px;
+      transition: color .2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: 4px; left: 14px; right: 14px; height: 1px;
+      background: var(--red);
+      transform: scaleX(0); transition: transform .25s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a.active { color: var(--white); }
+    .nav-links a.active::after { transform: scaleX(1); }
+
+    .nav-cta {
+      background: var(--red); color: var(--white) !important;
+      padding: 8px 20px !important; font-size: 12px !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--red-dark) !important; }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero {
+      margin-top: 68px;
+      position: relative;
+      height: 580px;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(135deg, rgba(214,43,43,.55) 0%, transparent 60%),
+        linear-gradient(to right, rgba(10,10,10,.85) 30%, rgba(10,10,10,.2) 100%),
+        url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=1400&q=80') center/cover no-repeat;
+      transform: scale(1.04);
+      animation: heroZoom 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1.10); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; justify-content: center;
+      height: 100%;
+      padding: 0 80px;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--red); color: white;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 100%, 8px 100%);
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 72px; line-height: 1;
+      color: var(--white); letter-spacing: 2px;
+      margin-bottom: 16px;
+      animation: fadeUp .8s ease both;
+    }
+
+    .hero-title span { color: var(--red); }
+
+    .hero-desc {
+      font-size: 15px; line-height: 1.7;
+      color: #b0b4be;
+      margin-bottom: 36px;
+      animation: fadeUp .8s .15s ease both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 12px;
+      animation: fadeUp .8s .3s ease both;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      text-decoration: none;
+      transition: all .2s;
+      cursor: pointer;
+    }
+
+    .btn-red {
+      background: var(--red); color: white;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
+    }
+    .btn-red:hover { background: var(--red-dark); }
+
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,.3); color: white;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
+    }
+    .btn-outline:hover { border-color: var(--red); color: var(--red); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero stats strip */
+    .hero-strip {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+      background: var(--red);
+      display: flex; align-items: center;
+      padding: 0 80px; height: 60px;
+      gap: 60px;
+    }
+
+    .strip-item {
+      display: flex; align-items: center; gap: 12px;
+      color: white;
+    }
+
+    .strip-item svg { width: 22px; height: 22px; opacity: .8; }
+
+    .strip-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px; font-weight: 600; letter-spacing: 1px;
+      opacity: .85;
+    }
+
+    .strip-divider {
+      width: 1px; height: 28px; background: rgba(255,255,255,.3);
+      margin-left: auto;
+    }
+
+    /* ── SECTION COMMONS ─────────────────────── */
+    section { padding: 80px 80px; }
+
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    .section-tag::before {
+      content: ''; display: block;
+      width: 24px; height: 2px; background: var(--red);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px; letter-spacing: 1.5px;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .section-title.light { color: var(--white); }
+
+    .section-sub {
+      font-size: 14px; color: var(--gray); line-height: 1.7;
+      max-width: 520px;
+    }
+
+    .section-sub.light { color: #9ca3af; }
+
+    /* ── ABOUT ───────────────────────────────── */
+    #about { background: var(--white); padding: 80px; }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+      margin-top: 40px;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img {
+      width: 100%; height: 380px;
+      object-fit: cover;
+      display: block;
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 95% 100%, 0 100%);
+    }
+
+    .about-img-accent {
+      position: absolute; bottom: -16px; right: -16px;
+      width: 120px; height: 120px;
+      background: var(--red);
+      z-index: -1;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 10% 100%, 0 90%);
+    }
+
+    .about-label {
+      position: absolute; top: 20px; left: 0;
+      background: var(--red); color: white;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+      padding: 8px 20px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+
+    .about-text p {
+      font-size: 14px; line-height: 1.9;
+      color: #4b5563;
+      margin-bottom: 16px;
+    }
+
+    .about-points {
+      margin-top: 28px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .about-point {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .about-point-dot {
+      width: 8px; height: 8px; background: var(--red);
+      flex-shrink: 0; margin-top: 5px;
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+
+    /* accordion */
+    .accordions { margin-top: 24px; }
+
+    .accordion {
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .accordion:last-child { border-bottom: 1px solid #e5e7eb; }
+
+    .accordion-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0;
+      cursor: pointer; background: none; border: none;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px; font-weight: 600; letter-spacing: .5px;
+      color: var(--dark); text-align: left;
+    }
+
+    .accordion-btn .acc-icon {
+      width: 22px; height: 22px;
+      background: var(--dark3);
+      color: white; display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+      transition: background .2s;
+    }
+
+    .accordion-btn.open .acc-icon { background: var(--red); }
+
+    .accordion-body {
+      max-height: 0; overflow: hidden;
+      transition: max-height .35s ease;
+    }
+
+    .accordion-body p {
+      padding: 0 0 16px 0;
+      font-size: 13.5px; line-height: 1.8; color: #6b7280;
+    }
+
+    /* ── PRODUCTS ────────────────────────────── */
+    #products { background: #f5f6f8; }
+
+    .products-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .products-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,.1), 0 0 0 2px var(--red);
+    }
+
+    .product-img {
+      width: 100%; height: 200px;
+      object-fit: cover;
+      display: block;
+      background: #e0e2e7;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img-placeholder {
+      width: 100%; height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #1a1d24 0%, #22262f 100%);
+    }
+
+    .product-img-placeholder svg { width: 64px; height: 64px; opacity: .2; fill: white; }
+
+    .product-tag {
+      display: inline-block;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: var(--red); color: white;
+      padding: 3px 10px;
+      margin: 16px 16px 0;
+    }
+
+    .product-card h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 17px; font-weight: 700; letter-spacing: .5px;
+      margin: 8px 16px 8px;
+      color: var(--dark);
+    }
+
+    .product-card p {
+      font-size: 13px; color: #6b7280; line-height: 1.7;
+      margin: 0 16px 16px;
+    }
+
+    .product-link {
+      display: flex; align-items: center; gap: 6px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--red);
+      text-decoration: none;
+      margin: 0 16px 20px;
+      transition: gap .2s;
+    }
+
+    .product-link:hover { gap: 10px; }
+
+    /* ── SERVICES ────────────────────────────── */
+    #services { background: var(--dark); }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 40px;
+    }
+
+    .service-card {
+      background: var(--dark2);
+      padding: 36px 28px;
+      border-top: 3px solid transparent;
+      transition: all .25s;
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      background: var(--dark3);
+      border-top-color: var(--red);
+    }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      clip-path: polygon(0 0, 85% 0, 100% 15%, 100% 100%, 15% 100%, 0 85%);
+    }
+
+    .service-icon svg { width: 26px; height: 26px; fill: white; }
+
+    .service-card h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 17px; font-weight: 700; letter-spacing: .5px;
+      color: var(--white); margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 13.5px; color: #6b7280; line-height: 1.7;
+    }
+
+    /* ── STATS ───────────────────────────────── */
+    #stats {
+      background:
+        linear-gradient(135deg, rgba(214,43,43,.9), rgba(168,31,31,.95)),
+        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80') center/cover no-repeat fixed;
+      padding: 64px 80px;
+    }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 40px; align-items: center;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px; line-height: 1;
+      color: white; letter-spacing: 2px;
+    }
+
+    .stat-num span { color: rgba(255,255,255,.6); font-size: 44px; }
+
+    .stat-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,.65);
+      margin-top: 4px;
+    }
+
+    .stat-divider {
+      width: 1px; height: 80px;
+      background: rgba(255,255,255,.25);
+      margin: 0 auto;
+    }
+
+    /* ── NEWS ────────────────────────────────── */
+    #news { background: var(--white); }
+
+    .news-grid {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 24px; margin-top: 40px;
+    }
+
+    .news-card {
+      overflow: hidden; cursor: pointer;
+      transition: transform .25s;
+    }
+    .news-card:hover { transform: translateY(-4px); }
+
+    .news-img {
+      width: 100%; height: 220px; object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #1a1d24, #2a2f3a);
+    }
+
+    .news-card.featured .news-img { height: 280px; }
+
+    .news-meta {
+      display: flex; align-items: center; gap: 10px;
+      margin: 14px 0 8px;
+      font-size: 11px; color: var(--gray); letter-spacing: .5px;
+    }
+
+    .news-cat {
+      background: var(--red); color: white;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      padding: 2px 8px; text-transform: uppercase;
+    }
+
+    .news-card h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px; font-weight: 700; line-height: 1.4;
+      color: var(--dark); margin-bottom: 8px;
+    }
+
+    .news-card.featured h3 { font-size: 20px; }
+
+    .news-card p { font-size: 13px; color: #6b7280; line-height: 1.7; }
+
+    .read-more {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--red);
+      text-decoration: none; margin-top: 10px;
+      transition: gap .2s;
+    }
+    .read-more:hover { gap: 10px; }
+
+    /* ── CLIENTS ─────────────────────────────── */
+    #clients { background: #f5f6f8; padding: 48px 80px; }
+
+    .clients-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .clients-row {
+      display: flex; align-items: center;
+      gap: 48px; overflow: hidden;
+    }
+
+    .client-logo {
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px 28px;
+      background: white;
+      border: 1px solid #e5e7eb;
+      min-width: 140px; height: 60px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px; font-weight: 700; letter-spacing: 1px;
+      color: #9ca3af;
+      transition: all .2s;
+    }
+    .client-logo:hover { border-color: var(--red); color: var(--red); }
+
+    /* ── CONTACT ─────────────────────────────── */
+    #contact { background: var(--dark); }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 60px; margin-top: 40px;
+    }
+
+    .contact-info-item {
+      display: flex; gap: 16px; margin-bottom: 28px;
+    }
+
+    .contact-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      background: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      clip-path: polygon(0 0, 85% 0, 100% 15%, 100% 100%, 15% 100%, 0 85%);
+    }
+
+    .contact-icon svg { width: 20px; height: 20px; fill: white; }
+
+    .contact-info-item h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: #6b7280;
+      margin-bottom: 4px;
+    }
+
+    .contact-info-item p {
+      font-size: 14px; color: var(--white);
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .form-field {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+
+    .form-field label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: #6b7280;
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      background: var(--dark2);
+      border: 1px solid #2d3340;
+      color: var(--white); font-size: 14px;
+      padding: 12px 16px;
+      outline: none; transition: border-color .2s;
+      font-family: 'Noto Sans', sans-serif;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus { border-color: var(--red); }
+
+    .form-field select { background-color: var(--dark2); }
+
+    .form-field textarea { resize: vertical; min-height: 100px; }
+
+    /* ── FOOTER ──────────────────────────────── */
+    footer {
+      background: var(--black);
+      border-top: 2px solid var(--red);
+      padding: 40px 80px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .footer-logo .logo-name { font-size: 20px; }
+
+    .footer-text {
+      font-size: 12px; color: #555; letter-spacing: .5px;
+    }
+
+    .footer-links {
+      display: flex; gap: 20px;
+    }
+
+    .footer-links a {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; color: #555;
+      text-decoration: none; transition: color .2s;
+    }
+
+    .footer-links a:hover { color: var(--red); }
+
+    /* ── SCROLLBAR ───────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    /* ── MOBILE ──────────────────────────────── */
+    @media (max-width: 900px) {
+      .navbar { padding: 0 20px; }
+      .nav-links { display: none; }
+      section, #about, #clients, #stats, footer { padding: 48px 20px; }
+      .hero-content { padding: 0 24px; }
+      .hero-title { font-size: 48px; }
+      .hero-strip { padding: 0 24px; gap: 20px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .products-grid, .services-grid, .news-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-divider { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-points { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-name">Хавт хүч ХХК</span>
+      <span class="logo-sub">Цахилгааны шийдэл</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Нүүр</a></li>
+    <li><a href="#about">Бидний тухай</a></li>
+    <li><a href="#products">Бүтээгдэхүүн</a></li>
+    <li><a href="#services">Үйлчилгээ</a></li>
+    <li><a href="#news">Мэдээлэл</a></li>
+    <li><a href="#contact" class="nav-cta btn">Холбоо барих</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      Мэргэжлийн цахилгааны үйлчилгээ
+    </div>
+    <h1 class="hero-title">Барилгын<br><span>Цахилгааны</span><br>Шийдэл</h1>
+    <p class="hero-desc">Барилгын цахилгааны бүх бүтээгдэхүүн, камер суурилуулалт болон засвар үйлчилгээ. Найдвартай, хурдан, мэргэжлийн баг.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn btn-red">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 7H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-9 8H7v-2h4v2zm6 0h-4v-2h4v2zM16 5H8V3h8v2z"/></svg>
+        Бүтээгдэхүүн үзэх
+      </a>
+      <a href="#contact" class="btn btn-outline">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        Холбоо барих
+      </a>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <span class="strip-label">Цахилгааны бүтээгдэхүүн</span>
+    </div>
+    <div class="strip-divider"></div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+      <span class="strip-label">Камер суурилуулалт</span>
+    </div>
+    <div class="strip-divider"></div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      <span class="strip-label">Баталгаат засвар</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img class="about-img" src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&q=80" alt="Манай баг" />
+      <div class="about-img-accent"></div>
+      <div class="about-label">2010 оноос хойш</div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">Бидний тухай</div>
+      <h2 class="section-title">Хавт хүч ХХК нь барилгын цахилгааны найдвартай түнш</h2>
+      <div class="accordions" style="margin-top:20px;">
+        <div class="accordion">
+          <button class="accordion-btn open" onclick="toggleAcc(this)">
+            Манай компанийн тухай
+            <div class="acc-icon">−</div>
+          </button>
+          <div class="accordion-body" style="max-height:200px;">
+            <p>"Хавт хүч" ХХК нь 2010 оноос барилгын цахилгааны бүтээгдэхүүн нийлүүлэх, камер суурилуулах болон засварлах чиглэлээр үйл ажиллагаа явуулж байна. Бид олон улсын нэртэй брэндүүдтэй гэрээт түншлэлтэй бөгөөд чанартай бүтээгдэхүүнийг боломжийн үнэтэй нийлүүлдэг.</p>
+          </div>
+        </div>
+        <div class="accordion">
+          <button class="accordion-btn" onclick="toggleAcc(this)">
+            Манай үйлчилгээний онцлог
+            <div class="acc-icon">+</div>
+          </button>
+          <div class="accordion-body">
+            <p>Мэргэжлийн цахилгаанчдын баг 24/7 үйлчилгээ үзүүлдэг. Камер суурилуулалт, цахилгааны бүтээгдэхүүн угсрах, засвар үйлчилгээ болон техникийн зөвлөгөө өгдөг.</p>
+          </div>
+        </div>
+        <div class="accordion">
+          <button class="accordion-btn" onclick="toggleAcc(this)">
+            Манай нийт ажилчдын 80 орчим хувь
+            <div class="acc-icon">+</div>
+          </button>
+          <div class="accordion-body">
+            <p>Манай инженер техникийн ажилчид улсын болон олон улсын гэрчилгээ эзэмшсэн, туршлагатай мэргэжилтнүүд юм. Бид тасралтгүй сургалтаар ур чадварыг дээшлүүлдэг.</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-points">
+        <div class="about-point"><div class="about-point-dot"></div><span>ISO баталгаажсан бүтээгдэхүүн</span></div>
+        <div class="about-point"><div class="about-point-dot"></div><span>24/7 дуудлагын үйлчилгээ</span></div>
+        <div class="about-point"><div class="about-point-dot"></div><span>Баталгаат суурилуулалт</span></div>
+        <div class="about-point"><div class="about-point-dot"></div><span>100+ брэндийн бүтээгдэхүүн</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-tag">Бүтээгдэхүүн</div>
+      <h2 class="section-title">Барилгын цахилгааны бүтээгдэхүүн</h2>
+    </div>
+    <a href="#" class="btn btn-red" style="font-size:12px;padding:10px 22px;">Бүгдийг үзэх →</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img-placeholder">
+        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <span class="product-tag">Кабель</span>
+      <h3>ВВГ, NYM Кабель утас</h3>
+      <p>Барилгын дотоод болон гадаад утас татах ажлын зориулалтын мэргэжлийн кабель, утаснууд.</p>
+      <a href="#" class="product-link">Дэлгэрэнгүй → </a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-placeholder">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+      </div>
+      <span class="product-tag">Хамгаалалт</span>
+      <h3>Автомат унтраагуур</h3>
+      <p>Гэр ахуй болон аж үйлдвэрийн зориулалтын circuit breaker, автомат унтраагуурууд.</p>
+      <a href="#" class="product-link">Дэлгэрэнгүй →</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-placeholder">
+        <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+      </div>
+      <span class="product-tag">Камер</span>
+      <h3>IP болон CCTV камерууд</h3>
+      <p>Гудамж, барилга, агуулах, оффисын хяналтын камер системүүд. HD, 4K чанарын бичлэг.</p>
+      <a href="#" class="product-link">Дэлгэрэнгүй →</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-placeholder">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 11H7v-2h8v2zm3-4H7V9h11v2z"/></svg>
+      </div>
+      <span class="product-tag">Розетк</span>
+      <h3>Залгуур, розетк, тоормос</h3>
+      <p>Мэргэжлийн зэрэглэлийн розетк, залгуур болон цахилгааны тоормосны бүтээгдэхүүнүүд.</p>
+      <a href="#" class="product-link">Дэлгэрэнгүй →</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-placeholder">
+        <svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+      </div>
+      <span class="product-tag">Гэрэлтүүлэг</span>
+      <h3>LED гэрэл, гэрэлтүүлэг</h3>
+      <p>Барилгын дотоод болон гадаад LED гэрэлтүүлгийн системүүд. Эрчим хүч хэмнэлттэй.</p>
+      <a href="#" class="product-link">Дэлгэрэнгүй →</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-placeholder">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      </div>
+      <span class="product-tag">DVR/NVR</span>
+      <h3>Хяналтын бичлэгийн систем</h3>
+      <p>DVR, NVR бичлэгийн систем, хатуу диск болон камерийн дагалдах хэрэгслүүд.</p>
+      <a href="#" class="product-link">Дэлгэрэнгүй →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag" style="color:#ef4444;">Үйлчилгээ</div>
+  <h2 class="section-title light">Манай мэргэжлийн үйлчилгээнүүд</h2>
+  <p class="section-sub light">Бид зөвхөн бүтээгдэхүүн зарахаас гадна мэргэжлийн суурилуулалт, засвар, техникийн дэмжлэг үзүүлдэг.</p>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+      </div>
+      <h3>Камер суурилуулалт</h3>
+      <p>Гэр ахуй, оффис, агуулах, аж үйлдвэрийн байгууллагад CCTV болон IP камерын систем суурилуулна. Нарийн зураглал, мэргэжлийн угсралт.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M13.7 7.3l.2 1.5c.5.1 1 .4 1.4.7l1.4-.6 1.4 1.4-.6 1.4c.3.4.5.9.7 1.4l1.5.2v2l-1.5.2c-.1.5-.4 1-.7 1.4l.6 1.4-1.4 1.4-1.4-.6c-.4.3-.9.5-1.4.7l-.2 1.5h-2l-.2-1.5c-.5-.2-1-.4-1.4-.7l-1.4.6L7.3 18l.6-1.4c-.3-.4-.5-.9-.7-1.4L5.7 15v-2l1.5-.2c.2-.5.4-1 .7-1.4L7.3 10l1.4-1.4 1.4.6c.4-.3.9-.5 1.4-.7l.2-1.5h2zm-1 2.7c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+      </div>
+      <h3>Камер засвар үйлчилгээ</h3>
+      <p>Эвдэрсэн эсвэл муу ажиллаж буй камер, бичлэгийн системийн засвар, шинэчлэл хийнэ. Туршлагатай техникийн баг, хурдан хариу.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <h3>Цахилгааны угсралт</h3>
+      <p>Барилгын цахилгааны шугам, розетк, унтраагуур, хуваарилах самбар угсрах ажлыг мэргэжлийн цахилгаанчид гүйцэтгэнэ.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+      </div>
+      <h3>Хяналтын систем</h3>
+      <p>Ухаалаг гэрийн хяналт, нэвтрэх хяналт, галын дохиолол зэрэг интеграцчилсан аюулгүй байдлын систем суурилуулна.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+      </div>
+      <h3>Сүлжээ, интернет угсралт</h3>
+      <p>CAT5, CAT6 сүлжээний кабель татах, Switch, Router тохиргоо, WiFi access point суурилуулалт.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <h3>Алсын хяналт тохиргоо</h3>
+      <p>Утсаар камерийн зургийг алсаас харах боломж, мобайл аппликейшн тохиргоо, клоуд хадгалалтын тохиргоо.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">500<span>+</span></div>
+      <div class="stat-label">Гүйцэтгэсэн төсөл</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">1200<span>+</span></div>
+      <div class="stat-label">Сэтгэл ханасан үйлчлүүлэгч</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">14<span>+</span></div>
+      <div class="stat-label">Жилийн туршлага</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num">50<span>+</span></div>
+      <div class="stat-label">Мэргэжлийн ажилтан</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="section-tag">Мэдээлэл</div>
+  <h2 class="section-title">Сүүлийн үеийн мэдээ</h2>
+  <div class="news-grid">
+
+    <div class="news-card featured">
+      <img class="news-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="featured" />
+      <div class="news-meta">
+        <span class="news-cat">Мэдээ</span>
+        <span>2024 оны 12 сарын 10</span>
+      </div>
+      <h3>Шинэ 4K IP камерын цуврал бүтээгдэхүүн ирлээ</h3>
+      <p>Энэ сарын эхнээс манай дэлгүүрт Hikvision болон Dahua брэндийн шинэ 4K резолюцитэй IP камерын бүтээгдэхүүнүүд нэмэгдлээ. Хаана ч, хэдийд ч алсаас хянах боломжтой.</p>
+      <a href="#" class="read-more">Дэлгэрэнгүй унших →</a>
+    </div>
+
+    <div class="news-card">
+      <img class="news-img" src="https://images.unsplash.com/photo-1509390874189-0c8c71e15e2c?w=600&q=80" alt="news" />
+      <div class="news-meta">
+        <span class="news-cat">Зөвлөгөө</span>
+        <span>2024.11.25</span>
+      </div>
+      <h3>Гэрийн хяналтын камер хэрхэн сонгох вэ?</h3>
+      <p>Зөв камер сонгоход анхаарах гол зүйлс: резолюц, хамрах өнцөг, шөнийн харалт.</p>
+      <a href="#" class="read-more">Унших →</a>
+    </div>
+
+    <div class="news-card">
+      <img class="news-img" src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80" alt="news" />
+      <div class="news-meta">
+        <span class="news-cat">Урамшуулал</span>
+        <span>2024.11.15</span>
+      </div>
+      <h3>Өвлийн урамшуулалт акц: Угсралт үнэгүй!</h3>
+      <p>2024 оны 12 сараас 2025 оны 2 сарын хооронд камер авхад угсралтын ажлыг үнэгүй хийнэ.</p>
+      <a href="#" class="read-more">Унших →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="clients-header">
+    <div>
+      <div class="section-tag">Харилцагч компаниуд</div>
+      <h2 class="section-title" style="font-size:28px;margin-bottom:0;">Бидэнд итгэсэн компаниуд</h2>
+    </div>
+  </div>
+  <div class="clients-row">
+    <div class="client-logo">HIKVISION</div>
+    <div class="client-logo">DAHUA</div>
+    <div class="client-logo">LEGRAND</div>
+    <div class="client-logo">SCHNEIDER</div>
+    <div class="client-logo">ABB GROUP</div>
+    <div class="client-logo">EATON</div>
+    <div class="client-logo">PHILIPS</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag" style="color:#ef4444;">Холбоо барих</div>
+  <h2 class="section-title light">Бидэнтэй холбогдох</h2>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <div>
+          <h4>Хаяг</h4>
+          <p>Улаанбаатар хот, Сүхбаатар дүүрэг</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        </div>
+        <div>
+          <h4>Утасны дугаар</h4>
+          <p>+976 9900-0000</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </div>
+        <div>
+          <h4>И-мэйл</h4>
+          <p>info@havthuch.mn</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+        </div>
+        <div>
+          <h4>Ажлын цаг</h4>
+          <p>Даваа–Баасан: 09:00–18:00</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Нэр</label>
+          <input type="text" placeholder="Таны нэр" />
+        </div>
+        <div class="form-field">
+          <label>Утас</label>
+          <input type="tel" placeholder="+976 ···" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label>И-мэйл</label>
+        <input type="email" placeholder="tamail@example.com" />
+      </div>
+      <div class="form-field">
+        <label>Үйлчилгээний төрөл</label>
+        <select>
+          <option value="">Сонгох...</option>
+          <option>Камер суурилуулалт</option>
+          <option>Камер засвар</option>
+          <option>Цахилгааны угсралт</option>
+          <option>Бүтээгдэхүүн худалдан авах</option>
+          <option>Бусад</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Мессеж</label>
+        <textarea placeholder="Таны асуулт эсвэл санал..."></textarea>
+      </div>
+      <button class="btn btn-red" style="width:100%;justify-content:center;" onclick="alert('Таны мессеж илгээгдлээ!')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        Илгээх
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="logo" style="text-decoration:none;">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">Хавт хүч ХХК</span>
+        <span class="logo-sub">Цахилгааны шийдэл</span>
+      </div>
+    </div>
+    <p class="footer-text" style="margin-top:8px;">© 2024 Хавт хүч ХХК. Бүх эрх хуулиар хамгаалагдсан.</p>
+  </div>
+  <div class="footer-links">
+    <a href="#">Нүүр</a>
+    <a href="#about">Бидний тухай</a>
+    <a href="#products">Бүтээгдэхүүн</a>
+    <a href="#services">Үйлчилгээ</a>
+    <a href="#contact">Холбоо барих</a>
+  </div>
+</footer>
+
+<script>
+  function toggleAcc(btn) {
+    const body = btn.nextElementSibling;
+    const icon = btn.querySelector('.acc-icon');
+    const isOpen = btn.classList.contains('open');
+
+    document.querySelectorAll('.accordion-btn.open').forEach(b => {
+      b.classList.remove('open');
+      b.querySelector('.acc-icon').textContent = '+';
+      b.nextElementSibling.style.maxHeight = '0';
+    });
+
+    if (!isOpen) {
+      btn.classList.add('open');
+      icon.textContent = '−';
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+
+  // Animate stats on scroll
+  const counters = document.querySelectorAll('.stat-num');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.textContent);
+        const suffix = el.querySelector('span')?.textContent || '';
+        let start = 0;
+        const step = Math.ceil(target / 60);
+        const timer = setInterval(() => {
+          start += step;
+          if (start >= target) {
+            el.innerHTML = target + `<span>${suffix}</span>`;
+            clearInterval(timer);
+          } else {
+            el.innerHTML = start + `<span>${suffix}</span>`;
+          }
+        }, 25);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(c => observer.observe(c));
+
+  // Smooth active nav
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', function() {
+      document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
